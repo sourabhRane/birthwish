@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Chapter Two — Our Story So Far</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+#page2{padding:100px 20px 60px;align-items:center;background:
+  radial-gradient(60% 40% at 50% 0%, rgba(255,209,102,.08), transparent 70%),
+  radial-gradient(50% 40% at 50% 100%, rgba(255,79,139,.1), transparent 70%);
+}
+.section-title{text-align:center;margin-bottom:36px;z-index:2;position:relative;}
+.section-title h2{font-size:clamp(1.8rem,5vw,2.4rem);}
+.mini-timeline{position:relative;z-index:2;max-width:600px;width:100%;margin:0 auto;}
+.mini-timeline::before{
+  content:'';position:absolute;left:15px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg, var(--primary), var(--secondary) 55%, var(--accent));
+  opacity:.5;
+}
+.tl-row{
+  position:relative;padding:0 0 24px 46px;opacity:0;transform:translateX(-16px);
+}
+.tl-row .dot{
+  position:absolute;left:6px;top:3px;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--primary);
+}
+.tl-row .dot::after{
+  content:'';position:absolute;inset:4px;border-radius:50%;background:var(--primary);
+  box-shadow:0 0 12px 2px rgba(255,79,139,.7);
+}
+.tl-row .date{font-family:'Poppins',sans-serif;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);opacity:.85;display:block;margin-bottom:4px;}
+.tl-row p{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-style:italic;color:rgba(248,250,252,.92);line-height:1.5;}
+.bold-line{
+  z-index:2;position:relative;max-width:600px;margin:18px auto 8px;text-align:center;
+  padding:26px 26px;opacity:0;transform:translateY(16px);
+}
+.bold-line p{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;font-style:italic;
+  background:linear-gradient(100deg,var(--accent),var(--primary) 55%,var(--secondary));
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.5;}
+.stage-note{
+  z-index:2;position:relative;max-width:480px;margin:0 auto 40px;text-align:center;
+  font-family:'Poppins',sans-serif;font-size:.78rem;letter-spacing:.03em;color:rgba(248,250,252,.5);
+  opacity:0;
+}
+.continue-wrap{z-index:2;position:relative;text-align:center;opacity:0;transform:translateY(10px);}
+</style>
+</head>
+<body>
+<div id="page-transition"></div>
+<canvas class="bg-canvas" id="particle-canvas"></canvas>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="music-toggle" id="music-toggle" title="Toggle ambience">🔇</div>
+
+<div class="chapter-nav">
+  <span class="label">One</span><span class="sep"></span>
+  <span class="label active">Two</span><span class="sep"></span>
+  <span class="label">Three</span>
+</div>
+
+<section class="page" id="page2">
+  <div class="aurora"></div>
+  <div class="section-title">
+    <div class="eyebrow">Chapter Two · Still Unfolding</div>
+    <h2>Our Story So Far</h2>
+  </div>
+
+  <div class="mini-timeline">
+    <div class="tl-row"><div class="dot"></div><span class="date">17 April</span><p>Our first conversation.</p></div>
+    <div class="tl-row"><div class="dot"></div><p>The conversations became longer.</p></div>
+    <div class="tl-row"><div class="dot"></div><p>I slowly started waiting for your messages.</p></div>
+    <div class="tl-row"><div class="dot"></div><p>Without realizing it, you became one of my favourite parts of every day.</p></div>
+    <div class="tl-row"><div class="dot"></div><span class="date">Today</span><p>Still writing our story...</p></div>
+  </div>
+
+  <div class="bold-line">
+    <p>Every moment since that day feels like a quiet kind of magic — the kind I never want to stop unfolding.</p>
+  </div>
+
+  <p class="stage-note">Nothing is official yet. No promises, no titles — just one boy, quietly trying, one conversation at a time.</p>
+
+  <div class="continue-wrap">
+    <button class="btn-luxury" id="continue-btn"><span class="shine"></span>Continue to the surprise</button>
+  </div>
+</section>
+
+<script src="common.js"></script>
+<script>
+gsap.timeline({delay:.4})
+  .to('.tl-row',{opacity:1,x:0,duration:.7,stagger:0.18,ease:'power2.out'})
+  .to('.bold-line',{opacity:1,y:0,duration:.8,ease:'power2.out'},'-=.2')
+  .to('.stage-note',{opacity:1,duration:.8},'-=.3')
+  .to('.continue-wrap',{opacity:1,y:0,duration:.7},'-=.4');
+
+$('#continue-btn').addEventListener('click', e=>{
+  playTone(560,.18);
+  goToPage('page3.html', e);
+});
+</script>
+</body>
+</html>

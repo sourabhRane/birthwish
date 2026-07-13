@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Chapter One — The Secret Entrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+#lock-card{padding-top:60px;}
+#lock-icon{
+  width:64px;height:64px;margin:0 auto 22px;position:relative;
+}
+#lock-icon svg{width:100%;height:100%;filter:drop-shadow(0 0 14px rgba(255,209,102,.5));}
+#pw-form{display:flex;flex-direction:column;gap:16px;align-items:center;margin-top:4px;}
+#pw-input{
+  width:100%;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:14px;
+  padding:16px 20px;
+  color:var(--white);
+  font-size:1.4rem;
+  letter-spacing:.5em;
+  text-align:center;
+  outline:none;
+  transition:box-shadow .3s ease, border-color .3s ease;
+}
+#pw-input:focus{border-color:var(--secondary);box-shadow:0 0 0 4px rgba(185,131,255,.15);}
+#pw-input.err{border-color:var(--primary);box-shadow:0 0 0 4px rgba(255,79,139,.2);}
+.pw-error{color:var(--primary);font-size:.82rem;min-height:18px;opacity:0;transform:translateY(-4px);transition:all .3s ease;font-family:'Poppins',sans-serif;}
+.pw-error.show{opacity:1;transform:translateY(0);}
+.name-tag{
+  position:absolute;top:26px;left:50%;transform:translateX(-50%);
+  font-family:'Great Vibes',cursive;font-size:1.6rem;color:var(--accent);
+  opacity:.9;letter-spacing:.02em;z-index:400;
+}
+</style>
+</head>
+<body>
+<div id="page-transition"></div>
+<canvas class="bg-canvas" id="particle-canvas"></canvas>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="music-toggle" id="music-toggle" title="Toggle ambience">🔇</div>
+<div class="name-tag">for Kashuuu</div>
+
+<div class="chapter-nav" style="top:70px;">
+  <span class="label active">One</span><span class="sep"></span>
+  <span class="label">Two</span><span class="sep"></span>
+  <span class="label">Three</span>
+</div>
+
+<section class="page" id="page1">
+  <div class="aurora"></div>
+  <div class="glass-card" id="pw-card">
+    <div class="eyebrow">Chapter One · The Entrance</div>
+    <div id="lock-icon">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect id="lock-body" x="14" y="28" width="36" height="28" rx="6" fill="#B983FF" fill-opacity=".18" stroke="#FFD166" stroke-width="2"/>
+        <path id="lock-shackle" d="M20 28V20a12 12 0 0 1 24 0v8" stroke="#FF4F8B" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="32" cy="41" r="4" fill="#FFD166"/>
+      </svg>
+    </div>
+    <h1 class="headline-1">Some stories deserve<br/>a secret entrance.</h1>
+    <p class="subtitle-1">Enter the password to unlock ours.</p>
+    <form id="pw-form">
+      <input id="pw-input" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;" />
+      <div class="pw-error" id="pw-error">That's not quite it — try again.</div>
+      <button type="submit" class="btn-luxury"><span class="shine"></span>Unlock the story</button>
+    </form>
+  </div>
+</section>
+
+<script src="common.js"></script>
+<script>
+gsap.fromTo('#lock-shackle',{y:-4,opacity:.7},{y:0,opacity:1,duration:1.6,repeat:-1,yoyo:true,ease:'sine.inOut'});
+
+(function pwGate(){
+  const form = $('#pw-form');
+  const input = $('#pw-input');
+  const error = $('#pw-error');
+  const card = $('#pw-card');
+  const CODE = '147119';
+
+  form.addEventListener('submit', e=>{
+    e.preventDefault();
+    if(input.value.trim() === CODE){
+      unlockSuccess(e);
+    } else {
+      input.classList.add('err');
+      card.classList.add('shake');
+      error.classList.add('show');
+      playTone(180,.15);
+      setTimeout(()=>{card.classList.remove('shake');},500);
+      setTimeout(()=>{input.classList.remove('err');},600);
+    }
+  });
+  input.addEventListener('input', ()=>{
+    error.classList.remove('show');
+    input.classList.remove('err');
+  });
+
+  function unlockSuccess(evt){
+    playTone(660,.2);
+    gsap.timeline()
+      .to(card,{scale:1.05,duration:.3,ease:'power2.out'})
+      .to('#lock-shackle',{y:-14,opacity:0,duration:.4,ease:'power2.in'},'-=.1')
+      .to('#page1',{filter:'brightness(1.8)',duration:.4,ease:'power1.in'},'-=.3')
+      .call(()=>{ goToPage('page2.html', evt); });
+  }
+})();
+</script>
+</body>
+</html>
