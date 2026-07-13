@@ -31,6 +31,28 @@
 @keyframes wordPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
 @keyframes wordFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 .send-wrap{margin-top:52px;position:relative;z-index:3;}
+
+.photo-ring-wrap{
+  position:relative;width:190px;height:190px;margin:0 auto 30px;
+  opacity:0;
+}
+.ring-spin{
+  position:absolute;inset:-7px;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--primary), var(--accent), var(--secondary), var(--primary));
+  animation:ringSpin 7s linear infinite;
+  box-shadow:0 0 30px rgba(185,131,255,.35);
+}
+.ring-spin::after{
+  content:'';position:absolute;inset:7px;border-radius:50%;
+  background:#0b0f22;
+}
+.photo-circle{
+  position:absolute;inset:7px;border-radius:50%;overflow:hidden;z-index:2;
+  background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.08), 0 10px 34px rgba(0,0,0,.45);
+}
+.photo-circle img{width:100%;height:100%;object-fit:cover;display:block;}
+@keyframes ringSpin{to{transform:rotate(360deg);}}
 </style>
 </head>
 <body>
@@ -38,17 +60,18 @@
 <div class="cursor-dot" id="cursor-dot"></div>
 <div class="music-toggle" id="music-toggle" title="Toggle ambience">🔇</div>
 
-<div class="chapter-nav">
-  <span class="label">One</span><span class="sep"></span>
-  <span class="label">Two</span><span class="sep"></span>
-  <span class="label active">Three</span>
-</div>
-
 <section class="page" id="page3">
   <div class="night-sky"></div>
   <canvas class="bg-canvas" id="sky-canvas"></canvas>
   <div id="moon"></div>
   <div style="position:relative;z-index:3;width:100%;">
+    <div class="photo-ring-wrap" id="photo-ring-wrap">
+      <div class="ring-spin"></div>
+      <div class="photo-circle">
+        <img src="img/kashish.jpeg" alt="Kashuuu" onerror="this.closest('.photo-ring-wrap').style.display='none'" />
+      </div>
+    </div>
+    <div class="eyebrow">The Wish</div>
     <h1 class="bday-title" id="bday-title"></h1>
     <div class="letter-wrap" id="letter-wrap"></div>
     <div class="send-wrap">
@@ -67,6 +90,7 @@ titleText.split('').forEach(ch=>{
   span.textContent = ch === ' ' ? '\u00A0' : ch;
   titleEl.appendChild(span);
 });
+gsap.to('#photo-ring-wrap',{opacity:1,duration:1,ease:'power2.out'});
 gsap.to('#bday-title span',{
   opacity:1, y:0, rotateX:0, duration:.8, stagger:0.045, ease:'back.out(1.7)', delay:.3
 });

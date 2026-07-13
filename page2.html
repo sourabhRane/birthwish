@@ -47,6 +47,28 @@
   opacity:0;
 }
 .continue-wrap{z-index:2;position:relative;text-align:center;opacity:0;transform:translateY(10px);}
+
+.photo-frame{
+  position:relative;z-index:2;margin:0 auto 34px;
+  width:210px;height:210px;border-radius:22px;
+  padding:5px;
+  background:linear-gradient(135deg,var(--accent),var(--primary) 50%,var(--secondary));
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 12px 40px rgba(255,79,139,.28), 0 0 50px rgba(185,131,255,.18);
+  opacity:0;
+  animation:frameFloat 5s ease-in-out infinite;
+}
+.photo-frame .photo-inner{
+  width:100%;height:100%;border-radius:18px;overflow:hidden;
+  background:rgba(255,255,255,.06);
+  border:3px solid rgba(8,11,20,.9);
+}
+.photo-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+@keyframes frameFloat{
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-8px) scale(1.015);}
+}
 </style>
 </head>
 <body>
@@ -55,15 +77,15 @@
 <div class="cursor-dot" id="cursor-dot"></div>
 <div class="music-toggle" id="music-toggle" title="Toggle ambience">🔇</div>
 
-<div class="chapter-nav">
-  <span class="label">One</span><span class="sep"></span>
-  <span class="label active">Two</span><span class="sep"></span>
-  <span class="label">Three</span>
-</div>
-
 <section class="page" id="page2">
   <div class="aurora"></div>
+  <div class="photo-frame" id="photo-frame">
+    <div class="photo-inner">
+      <img src="img/together.jpeg" alt="Kashuuu" onerror="this.closest('.photo-frame').style.display='none'" />
+    </div>
+  </div>
   <div class="section-title">
+    <div class="eyebrow">Still Unfolding</div>
     <h2>Our Story So Far</h2>
   </div>
 
@@ -89,7 +111,8 @@
 <script src="common.js"></script>
 <script>
 gsap.timeline({delay:.4})
-  .to('.tl-row',{opacity:1,x:0,duration:.7,stagger:0.18,ease:'power2.out'})
+  .to('#photo-frame',{opacity:1,duration:.9,ease:'power2.out'})
+  .to('.tl-row',{opacity:1,x:0,duration:.7,stagger:0.18,ease:'power2.out'},'-=.4')
   .to('.bold-line',{opacity:1,y:0,duration:.8,ease:'power2.out'},'-=.2')
   .to('.stage-note',{opacity:1,duration:.8},'-=.3')
   .to('.continue-wrap',{opacity:1,y:0,duration:.7},'-=.4');
